@@ -1,0 +1,22 @@
+Pulse — RWLinno, 2026
+
+The six video crops, link meshes, simulated joint and pose records,
+calibration data and reviewer illustrations are released with permission
+under Creative Commons Attribution 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+Source credits
+
+* Knowin, K1U V4 1D arm and claw (k1u_v4_w_claw_26w27_1d), simulated
+  camera baseline from k1s_v3_w_claw_sim_v0. Only the link geometry and
+  transforms needed to reproduce the visual measurement are included.
+* Knowin, Reorient V4 Corner Cases, bottle scene and head-camera replays.
+  Clip order is topples after release, gradual slip, wrong result state,
+  early drop, nominal success and unintended press.
+* Genesis contributors, simulation software.
+  https://github.com/Genesis-Embodied-AI/Genesis
+
+RWLinno cropped the images, adjusted the projection, exported triangle
+meshes in local coordinates and prepared the synthetic sensor faults.
+The silent video in authoring/pulse.mp4 adds captions and measurement
+overlays. All geometry and camera values describe simulation only.

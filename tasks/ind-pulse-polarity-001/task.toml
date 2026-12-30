@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/ind-pulse-polarity-001"
+version = "0.1.0"
+description = "Pulse — recover the signs of encoder errors in a robot replay with uncertain camera intrinsics."
+keywords = ["vle", "robotics", "camera calibration", "antialiasing"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D04 Industrial Engineering"
+capability = "I. Micro-Perception"
+modality = "silent_video"
+source_platform = "Genesis robot simulation"
+source_id = "pulse-six-head-camera-replays"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "768x480"
+video_fps = 20
+video_duration_sec = 2.65
+reward_rule = "Binary. Every clean row must be zero and all 163 pulse signs must match the recorded motion."
+
+[agent]
+timeout_sec = 10800
+
+[environment]
+build_timeout_sec = 1200
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 60
+environment_mode = "shared"
+user = "root"
