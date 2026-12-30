@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/phys-duet-probe-axes-001"
+version = "0.1.0"
+description = "Duet — infer paired probe axes and timing from moving-camera rigid-body videos and signed comparison traces."
+keywords = ["vle", "rigid-body motion", "camera calibration", "inverse problem", "synchronization"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+source_platform = "Blender Cycles rigid-body simulation"
+source_id = "duet-milk-frother-eight-takes"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "320x320"
+video_fps = 24
+video_duration_sec = 2.0
+reward_rule = "Binary. Correct channel on all eight clips, every start within one frame and every normalized axis within six degrees, allowing a simultaneous sign flip per pair."
+
+[agent]
+timeout_sec = 10800
+
+[environment]
+build_timeout_sec = 1200
+cpus = 6
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 60
+environment_mode = "shared"
+user = "root"

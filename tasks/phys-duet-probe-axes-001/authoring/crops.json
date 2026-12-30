@@ -1,0 +1,90 @@
+{
+  "A": {
+    "frames": 48,
+    "crop_yuv420p": "e30dbed0f1e83855ad19c4cab85389d7473f974d5eb5a69f72acd4acb6c671d3",
+    "tile_yuv420p": "e30dbed0f1e83855ad19c4cab85389d7473f974d5eb5a69f72acd4acb6c671d3",
+    "different_frames": 0,
+    "source_state_rows": 48,
+    "crop_top_left": [
+      304,
+      224
+    ]
+  },
+  "B": {
+    "frames": 48,
+    "crop_yuv420p": "2fcf4c63d24768d9d86d82c82aea54f2ea19a2118998a0e07c6502d688d474c0",
+    "tile_yuv420p": "2fcf4c63d24768d9d86d82c82aea54f2ea19a2118998a0e07c6502d688d474c0",
+    "different_frames": 0,
+    "source_state_rows": 48,
+    "crop_top_left": [
+      336,
+      160
+    ]
+  },
+  "C": {
+    "frames": 48,
+    "crop_yuv420p": "0ec83a8d24fae7ededb084df2ebc2f5feee102616a40e26c011f23649841791c",
+    "tile_yuv420p": "0ec83a8d24fae7ededb084df2ebc2f5feee102616a40e26c011f23649841791c",
+    "different_frames": 0,
+    "source_state_rows": 48,
+    "crop_top_left": [
+      496,
+      144
+    ]
+  },
+  "D": {
+    "frames": 48,
+    "crop_yuv420p": "690b4b99070d10ce00cc62badf64e1a166d46229c1a8c2967bdc6455fd3686e4",
+    "tile_yuv420p": "690b4b99070d10ce00cc62badf64e1a166d46229c1a8c2967bdc6455fd3686e4",
+    "different_frames": 0,
+    "source_state_rows": 48,
+    "crop_top_left": [
+      368,
+      208
+    ]
+  },
+  "E": {
+    "frames": 48,
+    "crop_yuv420p": "3be98998e45cdaf7cc17e8d33eb98e63ba62a3a5a40e88c9c73af0e38e8b291f",
+    "tile_yuv420p": "3be98998e45cdaf7cc17e8d33eb98e63ba62a3a5a40e88c9c73af0e38e8b291f",
+    "different_frames": 0,
+    "source_state_rows": 48,
+    "crop_top_left": [
+      240,
+      240
+    ]
+  },
+  "F": {
+    "frames": 48,
+    "crop_yuv420p": "856a4570508e4f1ac2222d6daecb7be1ec78412c3812a7f15028bd99c964ea34",
+    "tile_yuv420p": "856a4570508e4f1ac2222d6daecb7be1ec78412c3812a7f15028bd99c964ea34",
+    "different_frames": 0,
+    "source_state_rows": 48,
+    "crop_top_left": [
+      560,
+      256
+    ]
+  },
+  "G": {
+    "frames": 48,
+    "crop_yuv420p": "185b6bc89a689bfd53bed078066b7fca6b426a58bb395266cd222380bf9e52a8",
+    "tile_yuv420p": "185b6bc89a689bfd53bed078066b7fca6b426a58bb395266cd222380bf9e52a8",
+    "different_frames": 0,
+    "source_state_rows": 48,
+    "crop_top_left": [
+      240,
+      144
+    ]
+  },
+  "H": {
+    "frames": 48,
+    "crop_yuv420p": "da5fed7110f35a6824302788feb9b8ce461e91468da171696265baf6d2ff44c7",
+    "tile_yuv420p": "da5fed7110f35a6824302788feb9b8ce461e91468da171696265baf6d2ff44c7",
+    "different_frames": 0,
+    "source_state_rows": 48,
+    "crop_top_left": [
+      272,
+      272
+    ]
+  }
+}

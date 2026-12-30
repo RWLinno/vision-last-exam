@@ -1,0 +1,46 @@
+Duet — RWLinno, 2026
+The eight silent video crops, surface cloud, calibration and derived records
+are released with permission under Creative Commons Attribution 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+The source is a set of Blender Cycles rigid-body renders with procedurally
+arranged interiors. Changes include fixed cropping, removal of non-video
+streams and source metadata, rescaling geometry into common body coordinates,
+updating intrinsics and computing new virtual probe comparisons. The full
+scene files and original third-party meshes are not distributed.
+
+Source scene credits (including objects that may fall outside the crop)
+
+* Google LLC, Google Scanned Objects, CC BY 4.0. The tracked object and
+  cloud come from Aroma Stainless Steel Milk Frother 2 Cup.
+  https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/
+* RoboCasa Team, curation and distribution of RoboCasa Objaverse assets,
+  CC BY 4.0. The archive identifies these background props by collection
+  keys and supplies no individual creator names for these entries.
+  https://github.com/robocasa/robocasa#license
+  https://huggingface.co/datasets/robocasa/robocasa-assets/tree/1b92c3d02ca4354984fec961357db0bff7b32166
+* Poly Haven contributors, CC0 1.0.
+  https://polyhaven.com/license
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+RoboCasa
+  alcohol_2, avocado_1, bagel_7, bagged_food_7, banana_10, banana_23, beer_16,
+  beer_5, bell_pepper_0, bowl_1, bread_0, fish_4, garlic_5, hot_dog_4, jug_5,
+  ketchup_11, kettle_22, kettle_6, lemon_7, mushroom_0, onion_7, shaker_3,
+  squash_3
+
+Google Scanned Objects
+  aroma_stainless_steel_milk_frother_2_cup, blackcurrant_lutein,
+  cootie_game_tdhurnbfu5j, crayola_washable_sidewalk_chalk_16_pack_wdzeciw7j6s,
+  dim_cdg, fruit_veggie_domino_gradient, horse_dreams_pencil_case,
+  house_of_cards_the_complete_first_season_4_discs_dvd, hp_card_invitation_kit,
+  lactoferrin, mattel_skip_bo_card_game, olive_kids_birdie_munch_n_lunch,
+  olive_kids_game_on_lunch_box, perricone_md_vitamin_c_ester_15,
+  poppin_file_sorter_blue, qabsorb_coq10,
+  readytouse_rolled_fondant_pure_white_24_oz_box, sea_to_summit_xl_bowl,
+  shape_matching, spiderman_titan_hero_12inch_action_figure_oo1qph4wwiw,
+  whey_protein_vanilla
+
+Poly Haven
+  brass_vase_03, food_apple_01, food_lychee_01, portable_cassette_player,
+  standing_picture_frame_01, wicker_basket_02
