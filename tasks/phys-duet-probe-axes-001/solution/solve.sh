@@ -2,7 +2,8 @@
 set -euo pipefail
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 ws="${VLE_WORKSPACE_DIR:-/workspace}"
-mkdir -p "$ws"
-# Cached output of the video and calibration reconstruction in authoring/vision.
-# The verifier checks the independent simulator record in tests/gt.json.
-cp "$here/fit.json" "$ws/answer.json"
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+export PYTHONDONTWRITEBYTECODE=1
+"${VLE_PYTHON:-python3}" "$here/solve.py" "$ws" "$scratch"
+cp "$scratch/answer.json" "$ws/answer.json"

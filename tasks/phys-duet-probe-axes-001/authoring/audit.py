@@ -147,8 +147,8 @@ if __name__ == "__main__":
     print(
         "prediction        channels / exact starts / axes within 6 deg / worst deg / score"
     )
-    assert score(TASK / "solution/fit.json", truth, key) == 1
     for path in sorted((HERE / "evidence").glob("*.json")):
-        score(path, truth, key)
+        result = score(path, truth, key)
+        assert result == int(path.stem not in {"trial", "trial2", "grid-73031", "calibration"})
     for path in sys.argv[1:]:
         score(Path(path), truth, key)

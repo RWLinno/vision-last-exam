@@ -132,7 +132,7 @@ def scan(n):
             len(rot),
             48,
             z.ctypes.data,
-            6,
+            4,
         )
         ind = np.argpartition(-z, 192, axis=1)[:, :192]
         r = rot[ind]
@@ -331,6 +331,7 @@ def measure(V, P, q, img, radius):
 
 def fit(inp):
     name, old = inp
+    cv2.setRNGSeed(0)  # Reset FLANN per clip, irrespective of worker scheduling.
     c = rig[name]
     K = np.array(c["K"])
     P = K @ c["B"]
@@ -359,6 +360,7 @@ def turn(R):
 
 def optimize(inp):
     name, base = inp
+    cv2.setRNGSeed(0)
     c = rig[name]
     K = np.array(c["K"])
     proj = K @ c["B"]
@@ -540,7 +542,7 @@ def main():
     tone = np.stack([first(a) for a in label])
     anchors = F(cloud[(tone < 105).sum(0) >= 6][::10].T)
     with ProcessPoolExecutor(
-        max_workers=5, initializer=initialize, initargs=(root, out, anchors)
+        max_workers=4, initializer=initialize, initargs=(root, out, anchors)
     ) as pool:
         coarse = dict(pool.map(solve_with_color, label))
         refined = dict(pool.map(fit, coarse.items()))

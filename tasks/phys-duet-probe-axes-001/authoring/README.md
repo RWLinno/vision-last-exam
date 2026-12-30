@@ -1,41 +1,69 @@
-# Duet | What the recordings determine
+# Duet review guide
 
-**Result.** The four signed traces determine a single assignment and exact
-integer starts **given the recorded motion**. All consistent axes for that
-motion agree to within 0.72° after a common sign choice for each pair.
-Recovering motion from the supplied pixels is a separate estimation problem.
-An offline reconstruction using only the contestant files passes the 6°
-and one-frame test. That experiment does not prove injectivity of an unknown
-renderer or exact recovery of real-valued axes from five-decimal readings.
+[Watch the 76-second walkthrough](duet.mp4) · [Read the task](../instruction.md) · [Inspect the solver](../solution/solve.py)
 
-## Reproduce the two checks separately
+The first blind attempt paired the videos correctly and found all eight
+starting frames. Why did it fail? On one pair the predicted trace differs
+from the recording by only 0.00321 RMS, yet both arrows point over 14° away
+from their true directions. The allowed error is 6°.
 
-Run from the task directory with Python, NumPy, OpenCV, FFmpeg and a C++17
-compiler. The first block can be run with only the two solver source files
-and the contents of `environment/assets`. It reads no simulator records,
-reference answers, previous fits or grading code.
+![Recorded and predicted traces compared with the direction errors on the two clips](trace.svg)
 
-```sh
-work=$(mktemp -d)
-python3 authoring/vision/solve.py environment/assets "$work/fit"
-python3 authoring/vision/calibration_only.py environment/assets "$work/control.json"
-```
+The red curve uses the first submission's axes and the recorded rotations.
+This isolates the effect of the axis error. The bar chart and video use the
+archived reference fit. A fresh run can differ slightly.
 
-The second block is for reviewers. It regenerates the labels, checks decoded
-frames against the archived crop hashes, audits all discrete hypotheses and
-rescores both new and archived submissions.
+## Reproduce the result
+
+With Docker installed, run these two commands from the task directory.
+The build downloads the packages in [the Dockerfile](../environment/Dockerfile).
+The second command runs without a network connection. It mounts the task
+read-only and writes temporary results inside the disposable container.
 
 ```sh
-python3 authoring/replay.py "$work/replay"
-python3 authoring/check_media.py
-python3 authoring/audit.py "$work/fit/answer.json" "$work/control.json"
-python3 tests/evaluate.py "$work/fit/answer.json" "$work/logs"
+docker build -t vle-duet environment
+docker run --rm --network none --cpus 4 --memory 8g \
+  -v "$PWD:/review:ro" -w /review vle-duet bash authoring/reproduce.sh
 ```
 
-The Harbor oracle copies a cached public-input reconstruction from
-`solution/fit.json`. Its axes differ from `tests/gt.json`. The full solver
-is included to let reviewers check the visual inference independently.
-Only the contents of `environment/assets` reach the contestant.
+Alternatively, with Python 3.11 or 3.12, NumPy, OpenCV, a C++17 compiler,
+FFmpeg and ffprobe on your path, run `bash authoring/reproduce.sh`.
+It prints a fresh output directory. In both cases a successful run prints
+`Verified fresh reconstruction, frame hashes, probe replay and uniqueness bounds.`
+A wrong answer causes a nonzero exit even though the benchmark verifier
+itself returns zero for invalid submissions.
+
+The script first copies the eleven contestant files and the three solver
+files to a fresh directory. The same [Harbor oracle](../solution/solve.sh)
+compiles the rotation search, decodes the videos, estimates the motion and
+fits the probes. It has no cached answer. Only after it writes the answer
+does the script run the grader and the independent checks.
+
+| Question | Evidence | Scope |
+|---|---|---|
+| Can the released inputs yield a passing answer? | Fresh reconstruction scored by `tests/evaluate.py` | A constructive solution within the grading tolerance |
+| Are the labels correct? | `replay.py` regenerates the probes, starts and 160 readings from the rotation records | Independent of the vision fit |
+| Could another assignment fit the same motion? | `audit.py` checks every pair and start combination for every channel | Unique for the recorded motion, up to the sign and rounding bounds below |
+| Do the pixels determine every real-valued angle exactly? | No such claim | Rendering, occlusion and quantization limit the inference |
+
+The original Blender scenes are private. The reproducible pipeline begins
+with the released video crops, calibration, cloud and recorded rotations.
+The frame hashes check decoded crop integrity. They cannot reproduce the
+original scene assets or independently validate the private render pipeline.
+
+For a stricter separation, run the following from the task directory.
+The first container sees only the input image built above and the solver.
+It cannot read the reviewer records or the answer key.
+
+```sh
+out=$(mktemp -d)
+docker run --rm --network none --cpus 4 --memory 8g \
+  -v "$PWD/solution:/solver:ro" -v "$out:/out" vle-duet \
+  python3 /solver/solve.py /workspace /out
+docker run --rm --network none -v "$PWD/tests:/tests:ro" \
+  -v "$out:/out" vle-duet python3 /tests/evaluate.py /out/answer.json /out/log
+cat "$out/log/reward.txt"  # 1
+```
 
 ## Where to look
 
@@ -100,20 +128,24 @@ directly to rotations estimated from pixels would be unjustified. The
 following independent visual results measure error in the requested output
 space, including the ill-conditioned D2 axes.
 
-## Public-input reconstruction and controls
+## Archived reconstructions and controls
 
 All counts are out of eight films. Axis counts use one sign per pair.
 The verifier requires every field on every film to pass simultaneously.
 
 | Prediction | Correct channels | Exact starts | Axes within 6° | Worst axis | Reward |
 |---|---:|---:|---:|---:|---:|
-| Cached reference, grid 91003 | 8 | 8 | 8 | 2.95° | 1 |
-| Packaged solver, macOS | 8 | 8 | 8 | 2.59° | 1 |
-| Packaged solver, Linux | 8 | 8 | 8 | 2.53° | 1 |
-| Packaged solver, offline Docker | 8 | 8 | 8 | 2.53° | 1 |
+| Walkthrough reference, grid 91003 | 8 | 8 | 8 | 2.95° | 1 |
+| Earlier replay, macOS | 8 | 8 | 8 | 2.59° | 1 |
+| Earlier replay, Linux | 8 | 8 | 8 | 2.53° | 1 |
+| Earlier replay, offline Docker | 8 | 8 | 8 | 2.53° | 1 |
 | Viewing-ray control, no RGB | 2 | 0 | 0 | 92.34° | 0 |
 | Astra High, session 1 | 8 | 8 | 6 | 14.26° | 0 |
 | Astra High, session 2 | 8 | 8 | 4 | 16.43° | 0 |
+
+The table records the runs used during development. The current solver
+resets the OpenCV random seed per clip and uses four workers. Use the
+`answer` row from a fresh run to inspect your own result.
 
 **Sensitivity.** The original reference used a smoothing weight of 40,000.
 With that weight fixed, six of seven rotation grids passed. Grids 88001,
@@ -125,7 +157,7 @@ and grid initialization affect local minima. These are sensitivity tests
 on one instance, not independent draws from a population of tasks.
 
 **Controls.** A prompt-only guess using consecutive letters, common start
-4 and the x-axis scores zero. The no-RGB control uses the calibrated
+4 and the x-axis scores zero. The [no-RGB control](calibration_only.py) uses the calibrated
 camera-to-origin rays expressed in frame-zero coordinates, takes the
 shortest turn from the first ray and runs the same channel/axis fitter.
 Calibration tracks position but supplies no measurement of body rotation.
@@ -134,6 +166,10 @@ and axis requirements. With unrestricted unknown rotation the traces
 alone are invariant to rotating the latent probe trajectories together.
 Without the traces the independent probe draws are invisible in the films.
 
+Run `python3 authoring/calibration_only.py environment/assets /tmp/control.json`
+and `python3 authoring/audit.py /tmp/control.json` to repeat the control.
+Regenerate the figure with `python3 authoring/plot.py /tmp/trace.svg`.
+
 **Blind evaluation.** Two fresh GPT-6.3-Astra High sessions used Codex
 with local code execution, network access denied to the solving commands
 and web_search=0. Each saw only the original blind prompt and the same
@@ -141,7 +177,7 @@ eleven input files. Neither received feedback or a reference fit.
 Both missed the axes on C and H. The second also missed E and G.
 The task and thresholds were frozen before the first attempt. Reference
 solver tuning followed the first attempt and preceded the second. The
-Harbor packaging clarifies paths and JSON validation. Both archived
+Harbor version reorganizes the wording and clarifies paths and JSON validation. Both archived
 answers were rescored by the shipping verifier. Two misses establish
 difficulty on this example, not a model failure rate.
 

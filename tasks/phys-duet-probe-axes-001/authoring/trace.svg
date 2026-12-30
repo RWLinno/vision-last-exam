@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="445" viewBox="0 0 1100 445">
+<title>Two nearly identical traces hide a 14-degree error in each probe direction.</title>
+<rect width="1100" height="445" fill="#f8f6ec"/>
+<text x="32" y="46" fill="#142e2e" font-family="Arial, sans-serif" font-size="31" font-weight="700">Duet   /   How can a close fit miss by 14°?</text>
+<text x="32" y="80" fill="#142e2e" font-family="Arial, sans-serif" font-size="19" font-weight="400">Both blind attempts found the correct clips and start frames. The errors were in the directions.</text>
+<path d="M32 104 L1068 104" stroke="#142e2e" stroke-width="1" />
+<text x="32" y="143" fill="#142e2e" font-family="Arial, sans-serif" font-size="21" font-weight="700">Measured trace vs. attempt 1</text>
+<text x="616" y="143" fill="#142e2e" font-family="Arial, sans-serif" font-size="21" font-weight="700">Axis error on the two clips</text>
+<text x="32" y="365" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">0.66</text>
+<path d="M80 360 L556 360" stroke="#cdd4ca" stroke-width="1" />
+<text x="32" y="319" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">0.73</text>
+<path d="M80 314 L556 314" stroke="#cdd4ca" stroke-width="1" />
+<text x="32" y="273" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">0.80</text>
+<path d="M80 268 L556 268" stroke="#cdd4ca" stroke-width="1" />
+<text x="32" y="227" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">0.87</text>
+<path d="M80 222 L556 222" stroke="#cdd4ca" stroke-width="1" />
+<text x="32" y="181" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">0.94</text>
+<path d="M80 176 L556 176" stroke="#cdd4ca" stroke-width="1" />
+<polyline fill="none" stroke="#007665" stroke-width="6" points="80.00,302.01 92.21,303.18 104.41,304.72 116.62,306.57 128.82,309.08 141.03,312.29 153.23,316.62 165.44,323.46 177.64,328.71 189.85,284.20 202.05,228.47 214.26,197.98 226.46,203.46 238.67,241.09 250.87,284.63 263.08,280.49 275.28,251.25 287.49,257.63 299.69,275.76 311.90,291.63 324.10,285.09 336.31,286.45 348.51,287.58 360.72,288.39 372.92,289.29 385.13,289.46 397.33,289.51 409.54,289.43 421.74,289.46 433.95,289.55 446.15,290.17 458.36,291.11 470.56,292.24 482.77,306.25 494.97,321.04 507.18,317.75 519.38,320.65 531.59,324.49 543.79,329.50 556.00,335.59" />
+<polyline fill="none" stroke="#ba3f22" stroke-width="3" points="80.00,305.27 92.21,306.73 104.41,308.58 116.62,310.79 128.82,313.62 141.03,317.15 153.23,321.65 165.44,328.14 177.64,331.61 189.85,283.55 202.05,228.76 214.26,198.94 226.46,204.38 238.67,242.08 250.87,285.77 263.08,281.57 275.28,252.44 287.49,258.88 299.69,276.72 311.90,291.20 324.10,285.13 336.31,286.49 348.51,287.61 360.72,288.43 372.92,289.40 385.13,289.73 397.33,289.98 409.54,290.13 421.74,290.38 433.95,290.66 446.15,291.41 458.36,292.44 470.56,293.60 482.77,307.54 494.97,322.05 507.18,318.60 519.38,321.30 531.59,324.83 543.79,329.45 556.00,335.03" stroke-dasharray="7 5"/>
+<text x="80" y="381" fill="#142e2e" font-family="Arial, sans-serif" font-size="14" font-weight="400">0</text>
+<text x="275" y="381" fill="#142e2e" font-family="Arial, sans-serif" font-size="14" font-weight="400">Sample</text>
+<text x="540" y="381" fill="#142e2e" font-family="Arial, sans-serif" font-size="14" font-weight="400">39</text>
+<path d="M34 410 L65 410" stroke="#007665" stroke-width="5" />
+<text x="75" y="416" fill="#142e2e" font-family="Arial, sans-serif" font-size="16" font-weight="400">Recorded</text>
+<path d="M183 410 L219 410" stroke="#ba3f22" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="229" y="416" fill="#142e2e" font-family="Arial, sans-serif" font-size="16" font-weight="400">Replay</text>
+<text x="336" y="416" fill="#142e2e" font-family="Arial, sans-serif" font-size="16" font-weight="400">RMS difference   0.00321</text>
+<path d="M586 132 L586 417" stroke="#cdd4ca" stroke-width="1" />
+<text x="616" y="204" fill="#142e2e" font-family="Arial, sans-serif" font-size="17" font-weight="700">Attempt 1</text>
+<text x="728" y="195" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">C</text>
+<path d="M752 191 L965.9603790427495 191" stroke="#ba3f22" stroke-width="11" />
+<text x="975.9603790427495" y="196" fill="#ba3f22" font-family="Arial, sans-serif" font-size="15" font-weight="700">14.26°</text>
+<text x="728" y="217" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">H</text>
+<path d="M752 213 L963.7164298332186 213" stroke="#ba3f22" stroke-width="11" />
+<text x="973.7164298332186" y="218" fill="#ba3f22" font-family="Arial, sans-serif" font-size="15" font-weight="700">14.11°</text>
+<text x="616" y="274" fill="#142e2e" font-family="Arial, sans-serif" font-size="17" font-weight="700">Attempt 2</text>
+<text x="728" y="265" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">C</text>
+<path d="M752 261 L997.7585079851149 261" stroke="#ba3f22" stroke-width="11" />
+<text x="1007.7585079851149" y="266" fill="#ba3f22" font-family="Arial, sans-serif" font-size="15" font-weight="700">16.38°</text>
+<text x="728" y="287" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">H</text>
+<path d="M752 283 L998.3805869341724 283" stroke="#ba3f22" stroke-width="11" />
+<text x="1008.3805869341724" y="288" fill="#ba3f22" font-family="Arial, sans-serif" font-size="15" font-weight="700">16.43°</text>
+<text x="616" y="344" fill="#142e2e" font-family="Arial, sans-serif" font-size="17" font-weight="700">Reference</text>
+<text x="728" y="335" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">C</text>
+<path d="M752 331 L791.8237365974074 331" stroke="#007665" stroke-width="11" />
+<text x="801.8237365974074" y="336" fill="#007665" font-family="Arial, sans-serif" font-size="15" font-weight="700">2.65°</text>
+<text x="728" y="357" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">H</text>
+<path d="M752 353 L793.3160020006454 353" stroke="#007665" stroke-width="11" />
+<text x="803.3160020006454" y="358" fill="#007665" font-family="Arial, sans-serif" font-size="15" font-weight="700">2.75°</text>
+<path d="M842 164 L842 372" stroke="#142e2e" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="810" y="394" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">6° limit</text>
+<text x="616" y="419" fill="#142e2e" font-family="Arial, sans-serif" font-size="15" font-weight="400">Reference = archived fit shown in the video.</text>
+</svg>
